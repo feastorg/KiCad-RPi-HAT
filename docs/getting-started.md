@@ -5,7 +5,7 @@ Everything here needs KiCad 10. CI checks the templates with KiCad 10.0.6.
 ## Create a project
 
 1. Clone the repository, or download it as a zip from
-   [GitHub](https://github.com/CameronBrooks11/rpi-hat-kicad) and unzip it.
+   [GitHub](https://github.com/feastorg/KiCad-RPi-HAT) and unzip it.
 2. In KiCad choose **File → New Project from Template**, open the user
    templates tab and point it at the folder that holds `RPi_Hat_THT` and
    `RPi_Hat_SMD`. To list them every time, set `KICAD_USER_TEMPLATE_DIR` to

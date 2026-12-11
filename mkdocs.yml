@@ -1,8 +1,8 @@
-site_name: rpi-hat-kicad
+site_name: KiCad-RPi-HAT
 site_description: KiCad 10 project templates for a Raspberry Pi HAT+, with the ID EEPROM placed and routed
-site_url: https://cameronbrooks11.github.io/rpi-hat-kicad/
-repo_url: https://github.com/CameronBrooks11/rpi-hat-kicad
-repo_name: CameronBrooks11/rpi-hat-kicad
+site_url: https://feastorg.github.io/KiCad-RPi-HAT/
+repo_url: https://github.com/feastorg/KiCad-RPi-HAT
+repo_name: feastorg/KiCad-RPi-HAT
 edit_uri: edit/main/docs/
 copyright: MIT
 

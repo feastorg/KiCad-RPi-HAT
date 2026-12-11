@@ -1,11 +1,11 @@
-# rpi-hat-kicad
+# KiCad-RPi-HAT
 
 KiCad 10 project templates for a Raspberry Pi
 [HAT+](https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf): the
 board outline, mounting holes, 40-pin GPIO connector and the ID EEPROM a HAT+
 needs, placed, routed and passing DRC, ready to design on.
 
-**Documentation: <https://cameronbrooks11.github.io/rpi-hat-kicad/>**
+**Documentation: <https://feastorg.github.io/KiCad-RPi-HAT/>**
 
 | Template                      | GPIO connector                                 | Board         |
 | ----------------------------- | ---------------------------------------------- | ------------- |
@@ -23,9 +23,9 @@ label (`GPIO2` to `GPIO27`) on every other GPIO pin, and the HAT+ ID EEPROM
 placed and routed beside J1. Each carries its own `RPi_Hat` libraries, so a
 project opens without installing anything.
 
-- **New HAT:** [create a project from a template](https://cameronbrooks11.github.io/rpi-hat-kicad/getting-started/).
-- **Which template:** [through-hole or SMD](https://cameronbrooks11.github.io/rpi-hat-kicad/templates/); it decides how high the board sits above the Pi.
-- **Calling it a HAT+:** the [HAT+ checklist](https://cameronbrooks11.github.io/rpi-hat-kicad/hat-plus/) and [programming the ID EEPROM](https://cameronbrooks11.github.io/rpi-hat-kicad/eeprom/).
+- **New HAT:** [create a project from a template](https://feastorg.github.io/KiCad-RPi-HAT/getting-started/).
+- **Which template:** [through-hole or SMD](https://feastorg.github.io/KiCad-RPi-HAT/templates/); it decides how high the board sits above the Pi.
+- **Calling it a HAT+:** the [HAT+ checklist](https://feastorg.github.io/KiCad-RPi-HAT/hat-plus/) and [programming the ID EEPROM](https://feastorg.github.io/KiCad-RPi-HAT/eeprom/).
 
 ## Development
 
@@ -33,7 +33,7 @@ With [just](https://just.systems/), Python 3 and KiCad 10's `kicad-cli`,
 `just check` is the gate CI runs on every pull request: the two templates'
 libraries identical, ERC finding only the 26 GPIO label warnings, and DRC
 clean with schematic parity on both. The
-[development page](https://cameronbrooks11.github.io/rpi-hat-kicad/development/)
+[development page](https://feastorg.github.io/KiCad-RPi-HAT/development/)
 covers changing a template and building the docs.
 
 ## Credit

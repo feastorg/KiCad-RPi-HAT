@@ -1,4 +1,4 @@
-# rpi-hat-kicad
+# KiCad-RPi-HAT
 
 KiCad 10 project templates for a Raspberry Pi
 [HAT+](https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf): the
@@ -33,6 +33,6 @@ other for the user to delete one. The GPIO symbol and the socket and header
 footprints come from his [RPi_Hat.pretty](https://github.com/devbisme/RPi_Hat.pretty).
 
 MIT licence; see
-[LICENSE](https://github.com/CameronBrooks11/rpi-hat-kicad/blob/main/LICENSE).
+[LICENSE](https://github.com/feastorg/KiCad-RPi-HAT/blob/main/LICENSE).
 Raspberry Pi is a trademark of Raspberry Pi Ltd; this project is not affiliated
 with it.
