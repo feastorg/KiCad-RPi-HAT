@@ -12,6 +12,8 @@ _autosave-*
 # Check reports
 *.rpt
 
-# Docs site: pictures from just renders, output from just docs
+# Docs site: pictures from just renders, the staged source and output from just docs
 docs/renders/
+build/
 site/
+.jekyll-cache/

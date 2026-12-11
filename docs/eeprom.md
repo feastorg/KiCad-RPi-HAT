@@ -1,3 +1,8 @@
+---
+title: ID EEPROM
+nav_order: 5
+---
+
 # ID EEPROM
 
 At boot, the Pi's firmware looks for an EEPROM on ID_SD and ID_SC (J1 pins 27
@@ -7,7 +12,7 @@ drivers the board needs.
 
 ## The circuit
 
-![The RPi_GPIO sheet: the ID EEPROM on the left, J1 on the right](renders/gpio_sheet.svg){ .plot }
+![The RPi_GPIO sheet: the ID EEPROM on the left, J1 on the right]({{ '/renders/gpio_sheet.svg' | relative_url }}){: style="background: #fff; padding: 0.5rem; border-radius: 0.2rem;"}
 
 | Part | Value | Role |
 | --- | --- | --- |

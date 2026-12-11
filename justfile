@@ -37,10 +37,20 @@ renders:
     rm -r "$out/sch"
     ls "$out"
 
-# Build the docs site into site/ (after just renders), failing on any warning
-docs:
-    uv run --no-project --with-requirements docs/requirements.txt mkdocs build --strict
+# Stage docs/ into build/docs with the GPIO table written and the FEAST theme added
+stage:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ -d docs/renders ] || { echo "docs/renders/ is missing: run just renders first"; exit 1; }
+    rm -rf build/docs; mkdir -p build; cp -r docs build/docs
+    python3 tools/gpio_table.py build/docs/*.md
+    python3 tools/feast_theme.py build/docs
 
-# Serve the docs site at http://127.0.0.1:8000 while editing
-serve:
-    uv run --no-project --with-requirements docs/requirements.txt mkdocs serve
+# Build the docs site into site/ (after just renders), failing on any broken link
+docs: stage
+    bundle exec jekyll build --source build/docs --destination site
+    python3 tools/check_site.py site /KiCad-RPi-HAT
+
+# Serve the docs site at http://127.0.0.1:4000/KiCad-RPi-HAT/ while editing
+serve: stage
+    bundle exec jekyll serve --source build/docs --destination site

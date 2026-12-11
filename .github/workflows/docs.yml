@@ -1,8 +1,9 @@
 name: Docs site
 
-# Renders the templates with kicad-cli, builds the MkDocs site from
-# docs/, and publishes it to GitHub Pages from main. A pull request builds it
-# only, so a broken page or a missing picture fails before it can deploy.
+# Renders the templates with kicad-cli, builds the Jekyll site from docs/ with
+# the just-the-docs theme and feastorg.github.io's feast colour scheme, and
+# publishes it to GitHub Pages from main. A pull request builds it only, so a
+# broken page, link or missing picture fails before it can deploy.
 on:
   push:
     branches: [main]
@@ -17,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  renders:
     runs-on: ubuntu-latest
     container:
       image: kicad/kicad:10.0.6
@@ -29,15 +30,43 @@ jobs:
       - name: Install just
         run: apt-get update && apt-get install -y --no-install-recommends just
 
-      - name: Install uv
-        # setup-uv publishes no moving major tag, so pin the release.
-        uses: astral-sh/setup-uv@v10.3.3
-
       - name: just renders
         run: just renders
 
+      - name: Upload renders
+        uses: actions/upload-artifact@v7
+        with:
+          name: renders
+          path: docs/renders
+          if-no-files-found: error
+
+  # The branch ruleset requires this job's check, named `build`.
+  build:
+    needs: renders
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Download renders
+        uses: actions/download-artifact@v8
+        with:
+          name: renders
+          path: docs/renders
+
+      - name: Install just
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends just
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
       - name: just docs
         run: just docs
+        env:
+          JEKYLL_ENV: production
 
       - name: Upload site
         if: github.event_name != 'pull_request'
@@ -45,6 +74,8 @@ jobs:
         with:
           path: site
 
+  # Deploying in its own job, after the upload, lets a failed deploy be re-run
+  # without uploading a second artifact.
   deploy:
     if: github.event_name != 'pull_request'
     needs: build

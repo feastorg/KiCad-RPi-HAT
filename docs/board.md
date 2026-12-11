@@ -1,3 +1,8 @@
+---
+title: Board design
+nav_order: 8
+---
+
 # Board design
 
 What is already on each template's board, and why.
