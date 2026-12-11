@@ -1,3 +1,8 @@
+---
+title: Templates
+nav_order: 3
+---
+
 # Templates
 
 Both templates hold the same schematic, the same ID EEPROM and the same
@@ -36,7 +41,7 @@ HAT therefore sits about as low as the Pi's own header body, well under 15 mm.
 Use it for a low-profile HAT on a Pi with nothing tall under the HAT area, not
 on a Pi 5 with an Active Cooler.
 
-![Through-hole template from below, with its socket](renders/THT_bottom.png){ width="60%" }
+![Through-hole template from below, with its socket]({{ '/renders/THT_bottom.png' | relative_url }}){: width="60%"}
 
 ## What both templates hold
 

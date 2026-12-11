@@ -1,16 +1,21 @@
+---
+title: Development
+nav_order: 9
+---
+
 # Development
 
 Work on the templates themselves, rather than a project made from one.
 
 You need [just](https://just.systems/), Python 3 and KiCad 10's `kicad-cli`;
-the docs also need [uv](https://docs.astral.sh/uv/).
+the docs also need Ruby and [Bundler](https://bundler.io/).
 
 ## Layout
 
 | Path | What it holds |
 | --- | --- |
 | `RPi_Hat_THT/`, `RPi_Hat_SMD/` | The two templates: project, schematic (`RPi_GPIO.kicad_sch` holds J1 and the EEPROM), board, design rules, their own `RPi_Hat` libraries, and `meta/` for KiCad's template chooser |
-| `tools/` | `expect_erc.py`, used by `just check`; `mkdocs_hooks.py`, which writes the GPIO table into this site |
+| `tools/` | `expect_erc.py`, used by `just check`; `gpio_table.py`, `feast_theme.py` and `check_site.py`, used by `just docs` |
 | `docs/` | This site |
 
 ## Recipes
@@ -19,8 +24,8 @@ the docs also need [uv](https://docs.astral.sh/uv/).
 | --- | --- |
 | `just check` | The gate; see below. CI runs it in the `kicad/kicad:10.0.6` image on every pull request and push to `main`. |
 | `just renders` | Renders the pictures for this site into `docs/renders/`. |
-| `just docs` | Builds this site into `site/`, failing on any warning. |
-| `just serve` | Serves this site at <http://127.0.0.1:8000> while you edit. |
+| `just docs` | Builds this site into `site/`, failing on any broken link or picture. |
+| `just serve` | Serves this site at <http://127.0.0.1:4000/KiCad-RPi-HAT/> while you edit. |
 
 `just check` fails unless:
 
@@ -43,14 +48,22 @@ Edit it in KiCad, then:
 
 ## These docs
 
-The site is [MkDocs](https://www.mkdocs.org/) with the
-[Material](https://squidfunk.github.io/mkdocs-material/) theme. The GPIO
-table is written at build time from the THT template's schematic by
-`tools/mkdocs_hooks.py`, which fails the build if the sheet's labels and J1's
-pin names disagree. CI builds the site on every pull request and publishes it
-from `main`.
+The site is [Jekyll](https://jekyllrb.com/) with the
+[Just the Docs](https://just-the-docs.com/) theme, the same release and
+colours as [feastorg.github.io](https://feastorg.github.io). `just docs` copies
+`docs/` into `build/docs`, then:
+
+- `tools/gpio_table.py` writes the GPIO table from the THT template's
+  schematic, and fails the build if the sheet's labels and J1's pin names
+  disagree;
+- `tools/feast_theme.py` adds the hub's feast colour scheme and light/dark
+  switch, from the hub commit it pins;
+- `tools/check_site.py` fails the build on any broken link or picture.
+
+CI builds the site on every pull request and publishes it from `main`.
 
 ```sh
+bundle install
 just renders
 just serve
 ```

@@ -1,3 +1,8 @@
+---
+title: Getting started
+nav_order: 2
+---
+
 # Getting started
 
 Everything here needs KiCad 10. CI checks the templates with KiCad 10.0.6.

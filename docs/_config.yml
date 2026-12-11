@@ -1,0 +1,44 @@
+title: KiCad-RPi-HAT
+description: KiCad 10 project templates for a Raspberry Pi HAT+, with the ID EEPROM placed and routed
+url: "https://feastorg.github.io"
+baseurl: "/KiCad-RPi-HAT"
+
+# The same theme and release as feastorg.github.io; `just docs` adds the hub's
+# feast colour scheme and light/dark switch (tools/feast_theme.py).
+theme: just-the-docs
+color_scheme: feast
+
+aux_links:
+  "← feastorg":
+    - "https://feastorg.github.io"
+  "GitHub":
+    - "https://github.com/feastorg/KiCad-RPi-HAT"
+aux_links_new_tab: false
+
+gh_edit_link: true
+gh_edit_link_text: "Edit this page on GitHub"
+gh_edit_repository: "https://github.com/feastorg/KiCad-RPi-HAT"
+gh_edit_branch: "main"
+gh_edit_source: docs
+gh_edit_view_mode: "edit"
+
+footer_content: 'KiCad-RPi-HAT is part of <a href="https://feastorg.github.io">FEAST</a>. MIT licensed.'
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-seo-tag
+
+relative_links:
+  enabled: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+permalink: /:path/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

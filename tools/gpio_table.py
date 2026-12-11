@@ -1,4 +1,4 @@
-"""MkDocs hook: write the GPIO table into the docs from the template schematic.
+"""Write the GPIO table into the docs from the template schematic.
 
 A page asks for it with a marker on a line of its own:
 
@@ -7,9 +7,13 @@ A page asks for it with a marker on a line of its own:
 The table comes from J1's own symbol in RPi_Hat_THT/RPi_GPIO.kicad_sch (both
 templates share it): each pin's number and name, and what the template connects
 it to. So the docs show what the template actually holds.
+
+Usage: gpio_table.py PAGE.md [PAGE.md ...]   (rewrites each page in place; run
+it on the staged copy of docs/ that `just docs` builds, not on docs/ itself)
 """
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEET = os.path.join(ROOT, "RPi_Hat_THT", "RPi_GPIO.kicad_sch")
@@ -65,5 +69,16 @@ def table(m):
     raise ValueError(f"unknown table marker: {m.group(0)}")
 
 
-def on_page_markdown(markdown, **kwargs):
-    return MARKER.sub(table, markdown)
+def main(pages):
+    for page in pages:
+        with open(page) as f:
+            text = f.read()
+        out, n = MARKER.subn(table, text)
+        if n:
+            with open(page, "w") as f:
+                f.write(out)
+            print(f"{page}: wrote {n} table(s)")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

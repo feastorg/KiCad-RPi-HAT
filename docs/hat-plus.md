@@ -1,3 +1,8 @@
+---
+title: HAT+ checklist
+nav_order: 4
+---
+
 # HAT+ checklist
 
 Raspberry Pi's

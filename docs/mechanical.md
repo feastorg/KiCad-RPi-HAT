@@ -1,3 +1,8 @@
+---
+title: Mechanical
+nav_order: 7
+---
+
 # Mechanical
 
 The outline and holes follow Raspberry Pi's

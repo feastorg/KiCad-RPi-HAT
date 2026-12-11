@@ -1,3 +1,9 @@
+---
+title: Home
+nav_order: 1
+permalink: /
+---
+
 # KiCad-RPi-HAT
 
 KiCad 10 project templates for a Raspberry Pi
@@ -5,8 +11,8 @@ KiCad 10 project templates for a Raspberry Pi
 board outline, mounting holes, 40-pin GPIO connector and the ID EEPROM a HAT+
 needs, placed, routed and passing DRC, ready to design on.
 
-![Through-hole template, top view](renders/THT_top.png){ width="49%" }
-![SMD template, top view](renders/SMD_top.png){ width="49%" }
+![Through-hole template, top view]({{ '/renders/THT_top.png' | relative_url }}){: width="49%"}
+![SMD template, top view]({{ '/renders/SMD_top.png' | relative_url }}){: width="49%"}
 
 ## What you get
 

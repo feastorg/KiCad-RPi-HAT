@@ -1,3 +1,8 @@
+---
+title: GPIO pinout
+nav_order: 6
+---
+
 # GPIO pinout
 
 What each of J1's 40 pins is, and what the template connects it to. This
