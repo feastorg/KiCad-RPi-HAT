@@ -45,6 +45,7 @@ stage:
     rm -rf build/docs; mkdir -p build; cp -r docs build/docs
     python3 tools/gpio_table.py build/docs/*.md
     python3 tools/feast_theme.py build/docs
+    cat docs/_overrides.scss >> build/docs/_sass/custom/custom.scss
 
 # Build the docs site into site/ (after just renders), failing on any broken link
 docs: stage

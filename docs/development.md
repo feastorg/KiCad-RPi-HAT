@@ -57,7 +57,8 @@ colours as [feastorg.github.io](https://feastorg.github.io). `just docs` copies
   schematic, and fails the build if the sheet's labels and J1's pin names
   disagree;
 - `tools/feast_theme.py` adds the hub's feast colour scheme and light/dark
-  switch, from the hub commit it pins;
+  switch, from the hub commit it pins, and this site's own styles in
+  `docs/_overrides.scss` are appended to it;
 - `tools/check_site.py` fails the build on any broken link or picture.
 
 CI builds the site on every pull request and publishes it from `main`.
