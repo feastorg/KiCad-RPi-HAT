@@ -54,5 +54,5 @@ on a Pi 5 with an Active Cooler.
 ## Where they live
 
 `RPi_Hat_THT/` and `RPi_Hat_SMD/` in the
-[repository](https://github.com/CameronBrooks11/rpi-hat-kicad). Each folder's
+[repository](https://github.com/feastorg/KiCad-RPi-HAT). Each folder's
 `meta/` holds what KiCad shows in its template chooser.
