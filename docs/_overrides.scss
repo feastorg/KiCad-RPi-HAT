@@ -1,0 +1,9 @@
+// This site's own styles. `just stage` appends this file to the feast theme's
+// _sass/custom/custom.scss, which tools/feast_theme.py copies from the hub.
+
+// Just the Docs gives every table cell a 7.5rem minimum, which made the GPIO
+// pinout's six columns 45rem wide, past the page's content column.
+.pinout th,
+.pinout td {
+  min-width: 0;
+}

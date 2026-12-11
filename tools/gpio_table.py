@@ -60,6 +60,7 @@ def gpio_table():
            "| ---: | --- | --- | ---: | --- | --- |"]
     for odd in range(1, 41, 2):
         out.append(f"| {odd} | {p[odd]} | {role(p[odd])} | {odd + 1} | {p[odd + 1]} | {role(p[odd + 1])} |")
+    out.append("{: .pinout}")  # docs/_overrides.scss lets its six columns fit the page
     return "\n".join(out)
 
 
