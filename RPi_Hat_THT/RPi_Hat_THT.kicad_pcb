@@ -785,6 +785,17 @@
 			(layer "F.CrtYd")
 			(uuid "58bb8f0a-a98f-4427-b684-826520f06c32")
 		)
+		(fp_rect
+			(start -3.02 -25.88)
+			(end 3.03 25.88)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "d2501067-fffd-4dd9-980f-59b17059f50d")
+		)
 		(pad "1" thru_hole rect
 			(at -1.27 -24.13 90)
 			(size 1.7272 1.7272)

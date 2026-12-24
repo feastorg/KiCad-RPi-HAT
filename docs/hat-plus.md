@@ -7,7 +7,7 @@ nav_order: 4
 
 Raspberry Pi's
 [HAT+ specification](https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf)
-(release of 5 December 2024) replaces the original HAT specification, which it
+(release of 17 December 2026) replaces the original HAT specification, which it
 marks deprecated. A board may be called a HAT+ only if it meets the
 specification's minimum electrical and mechanical requirements. This page
 lists them, and says which the templates meet for you and which are yours.

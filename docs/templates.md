@@ -29,9 +29,22 @@ recommends spacers of at least 15 mm between the Pi and a HAT+, 16 mm ideally,
 so a Raspberry Pi 5 Active Cooler fits underneath, and more if your HAT has
 parts on its underside.
 
-**Through-hole** meets that with the right part. The footprint is just the 40
-holes, so fit whichever female header or stacking header gives the height you
-need, with spacers of the same height.
+**Through-hole** meets that with a tall socket. The footprint is just the 40
+holes, so the socket you fit sets the height: its body, plus the 2.54 mm
+plastic base of the Pi's own header that it rests on. Fit spacers to match.
+
+| J1 socket | Body | Board above the Pi | Spacers |
+| --- | --- | --- | --- |
+| Standard 2×20 female header | 8.5 mm | 11 mm | 11 mm, too low for an Active Cooler |
+| Extra-tall 2×20 female header, such as [Adafruit 1992](https://www.adafruit.com/product/1992) | 13.5 mm | 16 mm | 16 mm |
+
+The 13.5 ± 0.25 mm body is from the
+[part's drawing](https://cdn-shop.adafruit.com/datasheets/1992_datasheet2.pdf);
+the 16.5 mm on its product page includes the 3 mm pins. Raspberry Pi does not
+dimension the header base on the Pi, and 2.54 mm is the usual size for a
+2.54 mm pitch header, so measure your parts before you order spacers.
+Raspberry Pi's own M.2 HAT+ also comes with a
+[16 mm stacking header](https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html).
 
 **SMD** cannot be raised. Samtec's `-BE` option is *bottom entry*: the socket
 sits on top of the HAT and the Pi's pins pass up through the board into it,
